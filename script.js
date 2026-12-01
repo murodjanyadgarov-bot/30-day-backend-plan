@@ -6,11 +6,11 @@
     ])
 
      if  (!usersResponse.ok) {
-   throw new Error("Xatolik: " + usersResponse.status);
+   throw new Error("Users xatosi: " + usersResponse.status);
    } 
 
    if   (!postsResponse.ok) {
-    throw new Error("Xatolik: " + postsResponse.status);
+    throw new Error("Posts xatosi: " + postsResponse.status);
    }
 
    const [users, posts] = await Promise.all ([
