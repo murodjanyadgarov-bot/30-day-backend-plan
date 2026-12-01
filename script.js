@@ -40,10 +40,12 @@ async function showUsers() {
     if (!response.ok) {
       throw new Error("Users xatosi: " + response.status)
     };
+
     const users = await response.json();
     status.textContent = "";
+
     users.forEach(function(user) {
-     const card = document.createElement("div");
+    const card = document.createElement("div");
 
     card.innerHTML = `
     <h3>${user.name}</h3>
@@ -51,10 +53,38 @@ async function showUsers() {
     <p>${user.address.city}</p>
     `;
 
-    usersDiv.appendChild(card);
-  });
-  } catch (error) {
-    status.textContent = error.message;
-  }
+     
+    card.addEventListener("click", function () {
+     showPosts(user.id);
+    });
+         usersDiv.appendChild(card);
+  });  
+} catch (error) {
+  status.textContent = error.message;
+ }
 }
+     async function showPosts(userId) {
+     const postsDiv = document.getElementById("posts");
+
+    postsDiv.textContent = "";
+
+     try {
+     const response = await fetch (`https://jsonplaceholder.typicode.com/posts?userId=${userId}`)  
+     
+     if (!response.ok) {
+        throw new Error ("Post xatosi" + response.status);
+       };
+
+       const posts = await response.json();
+       
+       posts.forEach(function(post) {
+        const item = document.createElement("div")
+          item.textContent = post.title;
+        postsDiv.appendChild(item);
+
+      });
+       } catch (error) {
+      postsDiv.textContent = error.message;
+      }
+  }
 showUsers();
