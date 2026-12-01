@@ -44,9 +44,15 @@ async function showUsers() {
     status.textContent = "";
     users.forEach(function(user) {
      const card = document.createElement("div");
-      card.textContent = user.name;
-      usersDiv.appendChild(card);
-    });
+
+    card.innerHTML = `
+    <h3>${user.name}</h3>
+    <p>${user.email}</p>
+    <p>${user.address.city}</p>
+    `;
+
+    usersDiv.appendChild(card);
+  });
   } catch (error) {
     status.textContent = error.message;
   }
