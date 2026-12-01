@@ -1,0 +1,27 @@
+ async function getUsers() {
+  try {
+    const [usersResponse, postsResponse] = await Promise.all([
+    fetch ("https://jsonplaceholder.typicode.com/users") ,
+        fetch ("https://jsonplaceholder.typicode.com/posts") 
+    ])
+
+     if  (!usersResponse.ok) {
+   throw new Error("Xatolik: " + usersResponse.status);
+   } 
+
+   if   (!postsResponse.ok) {
+    throw new Error("Xatolik: " + postsResponse.status);
+   }
+
+   const [users, posts] = await Promise.all ([
+     usersResponse.json(),
+     postsResponse.json()
+   ])  
+   console.log(users, posts)
+ } catch (error) {
+  console.log(error.message)
+ } finally  {
+  console.log("So'rov tugadi")
+ }
+ }
+getUsers();
