@@ -42,7 +42,11 @@ async function showUsers() {
     };
     const users = await response.json();
     status.textContent = "";
-    console.log(users)
+    users.forEach(function(user) {
+     const card = document.createElement("div");
+      card.textContent = user.name;
+      usersDiv.appendChild(card);
+    });
   } catch (error) {
     status.textContent = error.message;
   }
